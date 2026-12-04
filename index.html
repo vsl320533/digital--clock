@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>នាឡិការបស់ខ្ញុំ - Digital Clock</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="clock-box">
+    <p class="label">ម៉ោងបច្ចុប្បន្ន</p>
+    <div id="time" class="time">00:00:00</div>
+    <div id="date" class="date">កំពុងផ្ទុកកាលបរិច្ឆេទ...</div>
+  </main>
+
+  <script>
+    function updateClock() {
+      const now = new Date();
+
+      const hours = String(now.getHours()).padStart(2, "0");
+      const minutes = String(now.getMinutes()).padStart(2, "0");
+      const seconds = String(now.getSeconds()).padStart(2, "0");
+
+      document.getElementById("time").textContent = `${hours}:${minutes}:${seconds}`;
+
+      document.getElementById("date").textContent = now.toLocaleDateString("km-KH", {
+        weekday: "long",
+        year: "numeric",
+        month: "long",
+        day: "numeric"
+      });
+    }
+
+    updateClock();
+    setInterval(updateClock, 1000);
+  </script>
+</body>
+</html>
